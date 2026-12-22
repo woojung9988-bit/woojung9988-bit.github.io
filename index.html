@@ -7,7 +7,7 @@
 <meta name="description" content="GaiaSkin Lab은 한국·베트남을 잇는 화장품 처방 연구소입니다. 세라마이드 리포좀 기술과 준비된 마스터 처방으로 브랜드의 제품 개발을 돕습니다.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@350;400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@350;400;500;700&family=Noto+Serif:wght@600;700&family=Noto+Sans:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --porcelain:#F6F7F3;
@@ -17,25 +17,27 @@
   --sage:#A9BDB0;
   --gold:#B98A3B;
   --rule:#D8E0D9;
-  --serif:'Noto Serif KR', serif;
-  --sans:'Noto Sans KR', sans-serif;
+  --serif:'Noto Serif KR','Noto Serif',serif;
+  --sans:'Noto Sans KR','Noto Sans',sans-serif;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
 body{font-family:var(--sans);font-weight:350;color:var(--ink);background:var(--porcelain);line-height:1.75;font-size:17px}
-body.en .ko{display:none}
-body:not(.en) .en{display:none}
+body.en .ko, body.en .vi{display:none}
+body.vi .ko, body.vi .en{display:none}
+body:not(.en):not(.vi) .en, body:not(.en):not(.vi) .vi{display:none}
 .wrap{max-width:1060px;margin:0 auto;padding:0 28px}
 a{color:inherit;text-decoration:none}
 header{position:sticky;top:0;background:rgba(246,247,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);z-index:10}
-.nav{display:flex;align-items:center;gap:28px;height:64px}
+.nav{display:flex;align-items:center;gap:24px;height:64px}
 .brand{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--laurel);letter-spacing:.01em;margin-right:auto}
 .brand small{font-family:var(--sans);font-weight:400;font-size:11.5px;color:var(--gold);display:block;line-height:1;margin-top:2px;letter-spacing:.04em}
 .nav a.item{font-size:14.5px;color:var(--ink);opacity:.82}
 .nav a.item:hover{color:var(--laurel);opacity:1}
-.lang-btn{font-family:var(--sans);font-size:13px;border:1px solid var(--laurel);color:var(--laurel);background:none;border-radius:999px;padding:5px 14px;cursor:pointer}
-.lang-btn:hover{background:var(--laurel);color:#fff}
-.lang-btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.lang-group{display:flex;border:1px solid var(--laurel);border-radius:999px;overflow:hidden}
+.lang-group button{font-family:var(--sans);font-size:12.5px;border:none;background:none;color:var(--laurel);padding:5px 12px;cursor:pointer}
+.lang-group button[aria-pressed="true"]{background:var(--laurel);color:#fff}
+.lang-group button:focus-visible,.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .hero{position:relative;padding:96px 0 110px;overflow:hidden}
 .hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,5.2vw,56px);line-height:1.28;color:var(--laurel);max-width:17em}
 .hero p.lead{margin-top:28px;max-width:34em;font-size:18px;color:#39493F}
@@ -93,12 +95,16 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 <header>
   <div class="wrap nav">
     <a class="brand" href="#top">GaiaSkin Lab<small>powered by POUCH</small></a>
-    <a class="item" href="#about"><span class="ko">연구소</span><span class="en">About</span></a>
-    <a class="item" href="#tech"><span class="ko">핵심 기술</span><span class="en">Technology</span></a>
-    <a class="item" href="#focus"><span class="ko">전문 분야</span><span class="en">Focus</span></a>
-    <a class="item" href="#record"><span class="ko">실적</span><span class="en">Track record</span></a>
-    <a class="item" href="#contact"><span class="ko">문의</span><span class="en">Contact</span></a>
-    <button class="lang-btn" id="langBtn" type="button">EN</button>
+    <a class="item" href="#about"><span class="ko">연구소</span><span class="en">About</span><span class="vi">Giới thiệu</span></a>
+    <a class="item" href="#tech"><span class="ko">핵심 기술</span><span class="en">Technology</span><span class="vi">Công nghệ</span></a>
+    <a class="item" href="#focus"><span class="ko">전문 분야</span><span class="en">Focus</span><span class="vi">Chuyên môn</span></a>
+    <a class="item" href="#record"><span class="ko">실적</span><span class="en">Track record</span><span class="vi">Thành tích</span></a>
+    <a class="item" href="#contact"><span class="ko">문의</span><span class="en">Contact</span><span class="vi">Liên hệ</span></a>
+    <div class="lang-group" role="group" aria-label="Language">
+      <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+      <button type="button" data-lang="en" aria-pressed="false">EN</button>
+      <button type="button" data-lang="vi" aria-pressed="false">VI</button>
+    </div>
   </div>
 </header>
 <main id="top">
@@ -122,81 +128,93 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
     <h1>
       <span class="ko">피부 장벽의 과학으로<br>화장품을 설계합니다</span>
       <span class="en">Cosmetics engineered<br>on skin-barrier science</span>
+      <span class="vi">Mỹ phẩm được thiết kế<br>trên khoa học hàng rào da</span>
     </h1>
     <p class="lead">
       <span class="ko">GaiaSkin Lab은 한국과 베트남을 잇는 화장품 처방 연구소입니다. 세라마이드 리포좀 기술과 준비된 마스터 처방으로, 브랜드의 제품 개발을 빠르고 정확하게 돕습니다.</span>
       <span class="en">GaiaSkin Lab is a cosmetic formulation laboratory bridging Korea and Vietnam. With ceramide-liposome technology and a library of ready master formulas, we help brands develop products fast and precisely.</span>
+      <span class="vi">GaiaSkin Lab là phòng nghiên cứu công thức mỹ phẩm kết nối Hàn Quốc và Việt Nam. Với công nghệ liposome ceramide và thư viện công thức nền có sẵn, chúng tôi giúp các thương hiệu phát triển sản phẩm nhanh chóng và chính xác.</span>
     </p>
     <p class="powered">
       <span class="ko">한국·베트남 공동 연구소 · powered by POUCH</span>
       <span class="en">A Korea–Vietnam joint laboratory · powered by POUCH</span>
+      <span class="vi">Phòng nghiên cứu chung Hàn Quốc – Việt Nam · powered by POUCH</span>
     </p>
   </div>
 </div>
 <section id="about" class="about">
   <div class="wrap">
-    <div class="sec-head"><h2><span class="ko">연구소 소개</span><span class="en">About the lab</span></h2><div class="line"></div></div>
+    <div class="sec-head"><h2><span class="ko">연구소 소개</span><span class="en">About the lab</span><span class="vi">Giới thiệu phòng lab</span></h2><div class="line"></div></div>
     <div class="two-col">
       <div>
         <p><span class="ko">GaiaSkin Lab은 브랜드 회사가 아니라, 브랜드를 위한 연구소입니다. 화장품 포뮬라와 특화 원료를 개발해 고객사 브랜드에 공급하는 B2B 연구개발이 저희의 일입니다.</span>
-        <span class="en">GaiaSkin Lab is not a brand — it is a laboratory for brands. Our work is B2B research and development: creating cosmetic formulas and specialty ingredients, and supplying them to our clients' brands.</span></p>
+        <span class="en">GaiaSkin Lab is not a brand — it is a laboratory for brands. Our work is B2B research and development: creating cosmetic formulas and specialty ingredients, and supplying them to our clients' brands.</span>
+        <span class="vi">GaiaSkin Lab không phải là một thương hiệu — chúng tôi là phòng nghiên cứu dành cho các thương hiệu. Công việc của chúng tôi là R&amp;D theo mô hình B2B: phát triển công thức mỹ phẩm và nguyên liệu đặc biệt, cung cấp cho thương hiệu của khách hàng.</span></p>
         <p><span class="ko">수년간 다듬어 온 마스터 처방을 기반으로 한 신속 개발 시스템(ODS)으로, 의뢰부터 샘플까지의 시간을 크게 줄입니다. 선크림과 베이스 메이크업에서 가장 깊은 전문성을 갖고 있습니다.</span>
-        <span class="en">Our On-Demand System (ODS), built on years of refined master formulas, sharply reduces the time from brief to sample. Our deepest expertise lies in sunscreens and base makeup.</span></p>
+        <span class="en">Our On-Demand System (ODS), built on years of refined master formulas, sharply reduces the time from brief to sample. Our deepest expertise lies in sunscreens and base makeup.</span>
+        <span class="vi">Hệ thống phát triển nhanh ODS, xây dựng trên thư viện công thức nền được hoàn thiện qua nhiều năm, rút ngắn đáng kể thời gian từ yêu cầu đến mẫu thử. Chuyên môn sâu nhất của chúng tôi là kem chống nắng và trang điểm nền.</span></p>
       </div>
       <div class="sites">
-        <div class="site-row"><b><span class="ko">한국 연구소</span><span class="en">Korea lab</span></b><span><span class="ko">경기도 구리 — 실험실·미팅룸·전시실 운영</span><span class="en">Guri, Gyeonggi — laboratory, meeting room and showroom</span></span></div>
-        <div class="site-row"><b><span class="ko">베트남 연구소</span><span class="en">Vietnam lab</span></b><span><span class="ko">현지 파트너와 설립 준비 중</span><span class="en">In preparation with local partners</span></span></div>
-        <div class="site-row"><b><span class="ko">생산 연계</span><span class="en">Production</span></b><span><span class="ko">국내 제조·충진 파트너 라인과 연계한 생산 지원</span><span class="en">Production support through partner manufacturing and filling lines in Korea</span></span></div>
+        <div class="site-row"><b><span class="ko">한국 연구소</span><span class="en">Korea lab</span><span class="vi">Lab Hàn Quốc</span></b><span><span class="ko">경기도 구리 — 실험실·미팅룸·전시실 운영</span><span class="en">Guri, Gyeonggi — laboratory, meeting room and showroom</span><span class="vi">Guri, Gyeonggi — phòng thí nghiệm, phòng họp và phòng trưng bày</span></span></div>
+        <div class="site-row"><b><span class="ko">베트남 연구소</span><span class="en">Vietnam lab</span><span class="vi">Lab Việt Nam</span></b><span><span class="ko">현지 파트너와 설립 준비 중</span><span class="en">In preparation with local partners</span><span class="vi">Đang chuẩn bị thành lập cùng đối tác địa phương</span></span></div>
+        <div class="site-row"><b><span class="ko">생산 연계</span><span class="en">Production</span><span class="vi">Sản xuất</span></b><span><span class="ko">국내 제조·충진 파트너 라인과 연계한 생산 지원</span><span class="en">Production support through partner manufacturing and filling lines in Korea</span><span class="vi">Hỗ trợ sản xuất thông qua các dây chuyền sản xuất và chiết rót của đối tác tại Hàn Quốc</span></span></div>
       </div>
     </div>
   </div>
 </section>
 <section id="tech">
   <div class="wrap">
-    <div class="sec-head"><h2><span class="ko">핵심 기술</span><span class="en">Core technology</span></h2><div class="line"></div></div>
+    <div class="sec-head"><h2><span class="ko">핵심 기술</span><span class="en">Core technology</span><span class="vi">Công nghệ cốt lõi</span></h2><div class="line"></div></div>
     <div class="tech">
       <article>
-        <span class="tag"><span class="ko">특허 기술</span><span class="en">Patented</span></span>
+        <span class="tag"><span class="ko">특허 기술</span><span class="en">Patented</span><span class="vi">Công nghệ sáng chế</span></span>
         <h3>SB CERAmide Complex</h3>
         <p><span class="ko">세라마이드를 함유한 리포좀(라멜라 액정) 특허 기술에 특화 원료 리코칼콘 A(창과감초뿌리추출물)를 포접했습니다. 피부 위에 리피드 배리어를 형성해 장벽을 지키고 효능을 배가합니다.</span>
-        <span class="en">A patented ceramide liposome (lamellar liquid crystal) matrix encapsulating licochalcone A from Glycyrrhiza inflata root. It builds a lipid barrier on the skin, protecting the barrier and amplifying efficacy.</span></p>
+        <span class="en">A patented ceramide liposome (lamellar liquid crystal) matrix encapsulating licochalcone A from Glycyrrhiza inflata root. It builds a lipid barrier on the skin, protecting the barrier and amplifying efficacy.</span>
+        <span class="vi">Ma trận liposome chứa ceramide (tinh thể lỏng lamellar) theo công nghệ sáng chế, bao bọc licochalcone A từ rễ cam thảo Glycyrrhiza inflata. Tạo hàng rào lipid trên da, bảo vệ hàng rào da và nhân đôi hiệu quả.</span></p>
       </article>
       <article>
-        <span class="tag"><span class="ko">비저블 캐리어</span><span class="en">Visible carrier</span></span>
-        <h3><span class="ko">캡슐 제형</span><span class="en">Capsule textures</span></h3>
+        <span class="tag"><span class="ko">비저블 캐리어</span><span class="en">Visible carrier</span><span class="vi">Hạt nhìn thấy được</span></span>
+        <h3><span class="ko">캡슐 제형</span><span class="en">Capsule textures</span><span class="vi">Kết cấu viên nang</span></h3>
         <p><span class="ko">눈에 보이는 캡슐과 알갱이로 제형의 시각적 차별점을 만들고, 그 안에 효능 성분을 담아 피부로 전달합니다. 캡슐 세럼·캡슐 파운데이션 등으로 상용화되었습니다.</span>
-        <span class="en">Visible capsules and beads give a formula its signature look while carrying actives to the skin. Commercialized in capsule serums, capsule foundations and more.</span></p>
+        <span class="en">Visible capsules and beads give a formula its signature look while carrying actives to the skin. Commercialized in capsule serums, capsule foundations and more.</span>
+        <span class="vi">Các viên nang và hạt nhìn thấy được tạo nét đặc trưng thị giác cho sản phẩm, đồng thời đưa hoạt chất đến làn da. Đã được thương mại hóa trong serum viên nang, phấn nền viên nang và nhiều sản phẩm khác.</span></p>
       </article>
       <article>
-        <span class="tag"><span class="ko">나노 전달</span><span class="en">Nano delivery</span></span>
-        <h3><span class="ko">나노에멀젼</span><span class="en">Nanoemulsion</span></h3>
+        <span class="tag"><span class="ko">나노 전달</span><span class="en">Nano delivery</span><span class="vi">Dẫn truyền nano</span></span>
+        <h3><span class="ko">나노에멀젼</span><span class="en">Nanoemulsion</span><span class="vi">Nhũ tương nano</span></h3>
         <p><span class="ko">초미세 분산 공법 기반의 나노에멀젼으로 효능 물질의 피부 투과와 전달 효율을 높입니다. 고효율 피부 흡수 화장원료 제조 기술로 특허 출원했습니다.</span>
-        <span class="en">Ultra-fine dispersion nanoemulsions raise the skin penetration and delivery efficiency of actives — a patent-pending process for high-absorption cosmetic ingredients.</span></p>
+        <span class="en">Ultra-fine dispersion nanoemulsions raise the skin penetration and delivery efficiency of actives — a patent-pending process for high-absorption cosmetic ingredients.</span>
+        <span class="vi">Nhũ tương nano dựa trên công nghệ phân tán siêu mịn giúp tăng khả năng thẩm thấu qua da và hiệu quả dẫn truyền hoạt chất — quy trình đang chờ cấp bằng sáng chế cho nguyên liệu mỹ phẩm hấp thụ cao.</span></p>
       </article>
     </div>
   </div>
 </section>
 <section id="focus">
   <div class="wrap">
-    <div class="sec-head"><h2><span class="ko">전문 분야</span><span class="en">What we do best</span></h2><div class="line"></div></div>
+    <div class="sec-head"><h2><span class="ko">전문 분야</span><span class="en">What we do best</span><span class="vi">Thế mạnh của chúng tôi</span></h2><div class="line"></div></div>
     <div class="focus-grid">
       <p><span class="ko">다양한 처방 응용이 가능하도록 설계된 마스터 처방 라이브러리가 저희의 토대입니다. 그 위에서 선크림과 베이스 메이크업이라는 두 축을 가장 깊게 파고듭니다.</span>
-      <span class="en">Our foundation is a master-formula library designed for broad application. On that base, we go deepest in two categories: sunscreen and base makeup.</span></p>
+      <span class="en">Our foundation is a master-formula library designed for broad application. On that base, we go deepest in two categories: sunscreen and base makeup.</span>
+      <span class="vi">Nền tảng của chúng tôi là thư viện công thức chuẩn được thiết kế để ứng dụng rộng rãi. Trên nền tảng đó, chúng tôi đi sâu nhất vào hai danh mục: kem chống nắng và trang điểm nền.</span></p>
       <div class="focus-list">
         <div class="row">
-          <h3><span class="ko">선크림</span><span class="en">Sunscreen</span></h3>
+          <h3><span class="ko">선크림</span><span class="en">Sunscreen</span><span class="vi">Kem chống nắng</span></h3>
           <p><span class="ko">한국 기능성 허가 처방 10종 보유. 임상 자료 기반의 베트남 허가 전환에도 대응합니다.</span>
-          <span class="en">Ten functional-approval formulas in Korea, with clinical data ready for Vietnam's evolving approval rules.</span></p>
+          <span class="en">Ten functional-approval formulas in Korea, with clinical data ready for Vietnam's evolving approval rules.</span>
+          <span class="vi">Sở hữu 10 công thức đã được cấp phép chức năng tại Hàn Quốc, với dữ liệu lâm sàng sẵn sàng cho quy định cấp phép mới của Việt Nam.</span></p>
         </div>
         <div class="row">
-          <h3><span class="ko">베이스 메이크업</span><span class="en">Base makeup</span></h3>
+          <h3><span class="ko">베이스 메이크업</span><span class="en">Base makeup</span><span class="vi">Trang điểm nền</span></h3>
           <p><span class="ko">비비크림·파운데이션·에어쿠션·톤업크림과 캡슐 파운데이션 같은 특화 제형까지, 조색과 사용감을 함께 설계합니다.</span>
-          <span class="en">From BB creams, foundations, air cushions and tone-up creams to specialty capsule foundations — shade and skin-feel engineered together.</span></p>
+          <span class="en">From BB creams, foundations, air cushions and tone-up creams to specialty capsule foundations — shade and skin-feel engineered together.</span>
+          <span class="vi">Từ kem BB, phấn nền, cushion, kem nâng tông đến các kết cấu đặc biệt như phấn nền viên nang — màu sắc và cảm giác trên da được thiết kế đồng thời.</span></p>
         </div>
         <div class="row">
-          <h3><span class="ko">ODS 신속 개발</span><span class="en">ODS rapid development</span></h3>
+          <h3><span class="ko">ODS 신속 개발</span><span class="en">ODS rapid development</span><span class="vi">Phát triển nhanh ODS</span></h3>
           <p><span class="ko">준비된 마스터 처방에서 출발해 의뢰부터 샘플까지의 시간을 줄이는 신속 개발 시스템입니다.</span>
-          <span class="en">An on-demand system that starts from ready master formulas to cut the time from brief to sample.</span></p>
+          <span class="en">An on-demand system that starts from ready master formulas to cut the time from brief to sample.</span>
+          <span class="vi">Hệ thống phát triển theo yêu cầu, bắt đầu từ công thức chuẩn có sẵn để rút ngắn thời gian từ yêu cầu đến mẫu thử.</span></p>
         </div>
       </div>
     </div>
@@ -204,39 +222,41 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 </section>
 <section id="leader">
   <div class="wrap">
-    <div class="sec-head"><h2><span class="ko">연구 책임</span><span class="en">Leadership</span></h2><div class="line"></div></div>
+    <div class="sec-head"><h2><span class="ko">연구 책임</span><span class="en">Leadership</span><span class="vi">Lãnh đạo nghiên cứu</span></h2><div class="line"></div></div>
     <div class="lead-card">
       <div>
-        <div class="lead-name"><span class="ko">박우정 소장</span><span class="en">Woo Jung Park</span></div>
-        <div class="lead-role"><span class="ko">GaiaSkin Lab 연구소장</span><span class="en">Director, GaiaSkin Lab</span></div>
+        <div class="lead-name"><span class="ko">박우정 소장</span><span class="en">Woo Jung Park</span><span class="vi">Woo Jung Park</span></div>
+        <div class="lead-role"><span class="ko">GaiaSkin Lab 연구소장</span><span class="en">Director, GaiaSkin Lab</span><span class="vi">Giám đốc, GaiaSkin Lab</span></div>
       </div>
       <ul class="cv">
-        <li><b><span class="ko">前 참존화장품 기술원장</span><span class="en">Former Director of R&amp;D, Charmzone Cosmetics</span></b></li>
-        <li><span class="ko"><b>IR52 장영실상 수상</b> — '참인셀 크림' 제형 개발</span><span class="en"><b>IR52 Jang Yeong-sil Award</b> — formulation of Charm In-Cell Cream</span></li>
-        <li><span class="ko"><b>'미백순수22' 개발</b> — 국내 약 500만 병 이상 판매</span><span class="en"><b>Creator of Whitening Soonsoo 22</b> — over 5 million bottles sold in Korea</span></li>
-        <li><span class="ko"><b>발명자 등재 특허 10건</b> — 세라마이드 리포좀·라멜라 액정·나노에멀젼 등</span><span class="en"><b>Named inventor on 10 patents</b> — ceramide liposomes, lamellar liquid crystals, nanoemulsions and more</span></li>
+        <li><b><span class="ko">前 참존화장품 기술원장</span><span class="en">Former Director of R&amp;D, Charmzone Cosmetics</span><span class="vi">Nguyên Giám đốc R&amp;D, Charmzone Cosmetics</span></b></li>
+        <li><span class="ko"><b>IR52 장영실상 수상</b> — '참인셀 크림' 제형 개발</span><span class="en"><b>IR52 Jang Yeong-sil Award</b> — formulation of Charm In-Cell Cream</span><span class="vi"><b>Giải thưởng IR52 Jang Yeong-sil</b> — phát triển công thức Charm In-Cell Cream</span></li>
+        <li><span class="ko"><b>'미백순수22' 개발</b> — 국내 약 500만 병 이상 판매</span><span class="en"><b>Creator of Whitening Soonsoo 22</b> — over 5 million bottles sold in Korea</span><span class="vi"><b>Người phát triển Whitening Soonsoo 22</b> — hơn 5 triệu chai bán ra tại Hàn Quốc</span></li>
+        <li><span class="ko"><b>발명자 등재 특허 10건</b> — 세라마이드 리포좀·라멜라 액정·나노에멀젼 등</span><span class="en"><b>Named inventor on 10 patents</b> — ceramide liposomes, lamellar liquid crystals, nanoemulsions and more</span><span class="vi"><b>Nhà phát minh được ghi danh trên 10 bằng sáng chế</b> — liposome ceramide, tinh thể lỏng lamellar, nhũ tương nano...</span></li>
       </ul>
     </div>
   </div>
 </section>
 <section id="record" class="record">
   <div class="wrap">
-    <div class="sec-head"><h2><span class="ko">상용화 실적</span><span class="en">Track record</span></h2><div class="line"></div></div>
+    <div class="sec-head"><h2><span class="ko">상용화 실적</span><span class="en">Track record</span><span class="vi">Thành tích thương mại hóa</span></h2><div class="line"></div></div>
     <p class="note"><span class="ko">저희가 설계한 처방은 국내외 브랜드의 제품으로 출시되어 있습니다. 캡슐 세럼, 엑토인 세럼·크림, 비비크림, 퍼밍 밴드 제형 등 다양한 카테고리를 포함합니다.</span>
-    <span class="en">Formulas designed in our lab are on the market under brands at home and abroad — capsule serums, ectoine serums and creams, BB creams, firming-band textures and more.</span></p>
+    <span class="en">Formulas designed in our lab are on the market under brands at home and abroad — capsule serums, ectoine serums and creams, BB creams, firming-band textures and more.</span>
+    <span class="vi">Các công thức do phòng lab chúng tôi thiết kế đã có mặt trên thị trường dưới nhiều thương hiệu trong và ngoài nước — serum viên nang, serum và kem ectoine, kem BB, kết cấu firming band và nhiều hơn nữa.</span></p>
     <div class="brands">
       <span>kissring</span><span>The Moment</span><span>Maetria</span><span>Renoderm</span><span>Aesroy Lab</span>
-      <span><span class="ko">외 다수</span><span class="en">and more</span></span>
+      <span><span class="ko">외 다수</span><span class="en">and more</span><span class="vi">và nhiều hơn nữa</span></span>
     </div>
   </div>
 </section>
 <section id="contact" class="contact">
   <div class="wrap">
-    <h2><span class="ko">개발을 의뢰하시려면</span><span class="en">Start a project</span></h2>
+    <h2><span class="ko">개발을 의뢰하시려면</span><span class="en">Start a project</span><span class="vi">Bắt đầu dự án</span></h2>
     <p><span class="ko">만들고 싶은 제품과 일정, 목표 단가를 알려 주세요. 준비된 처방으로 빠르게 답해 드리겠습니다.</span>
-    <span class="en">Tell us the product you want to make, your timeline and target cost. We will answer quickly — with a formula that is already prepared.</span></p>
+    <span class="en">Tell us the product you want to make, your timeline and target cost. We will answer quickly — with a formula that is already prepared.</span>
+    <span class="vi">Hãy cho chúng tôi biết sản phẩm bạn muốn làm, tiến độ và mức giá mục tiêu. Chúng tôi sẽ trả lời nhanh — với công thức đã được chuẩn bị sẵn.</span></p>
     <a class="mail" href="mailto:info@gaiaskinlab.com">info@gaiaskinlab.com</a>
-    <div class="meta"><span class="ko">한국 연구소 · 경기도 구리시 — 베트남 연구소 · 설립 준비 중</span><span class="en">Korea lab · Guri, Gyeonggi — Vietnam lab · in preparation</span></div>
+    <div class="meta"><span class="ko">한국 연구소 · 경기도 구리시 — 베트남 연구소 · 설립 준비 중</span><span class="en">Korea lab · Guri, Gyeonggi — Vietnam lab · in preparation</span><span class="vi">Lab Hàn Quốc · Guri, Gyeonggi — Lab Việt Nam · đang chuẩn bị</span></div>
   </div>
 </section>
 </main>
@@ -247,11 +267,14 @@ footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
   </div>
 </footer>
 <script>
-const btn = document.getElementById('langBtn');
-btn.addEventListener('click', () => {
-  const en = document.body.classList.toggle('en');
-  btn.textContent = en ? '한국어' : 'EN';
-  document.documentElement.lang = en ? 'en' : 'ko';
+const group = document.querySelector('.lang-group');
+group.addEventListener('click', (e) => {
+  const b = e.target.closest('button[data-lang]');
+  if (!b) return;
+  const lang = b.dataset.lang;
+  document.body.className = lang === 'ko' ? '' : lang;
+  document.documentElement.lang = lang;
+  group.querySelectorAll('button').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
 });
 </script>
 </body>
