@@ -1,0 +1,258 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GaiaSkin Lab — 화장품 처방 연구소</title>
+<meta name="description" content="GaiaSkin Lab은 한국·베트남을 잇는 화장품 처방 연구소입니다. 세라마이드 리포좀 기술과 준비된 마스터 처방으로 브랜드의 제품 개발을 돕습니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@500;600;700&family=Noto+Sans+KR:wght@350;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --porcelain:#F6F7F3;
+  --paper:#FFFFFF;
+  --laurel:#1C3B2E;
+  --ink:#15241D;
+  --sage:#A9BDB0;
+  --gold:#B98A3B;
+  --rule:#D8E0D9;
+  --serif:'Noto Serif KR', serif;
+  --sans:'Noto Sans KR', sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:var(--sans);font-weight:350;color:var(--ink);background:var(--porcelain);line-height:1.75;font-size:17px}
+body.en .ko{display:none}
+body:not(.en) .en{display:none}
+.wrap{max-width:1060px;margin:0 auto;padding:0 28px}
+a{color:inherit;text-decoration:none}
+header{position:sticky;top:0;background:rgba(246,247,243,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--rule);z-index:10}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.brand{font-family:var(--serif);font-weight:700;font-size:19px;color:var(--laurel);letter-spacing:.01em;margin-right:auto}
+.brand small{font-family:var(--sans);font-weight:400;font-size:11.5px;color:var(--gold);display:block;line-height:1;margin-top:2px;letter-spacing:.04em}
+.nav a.item{font-size:14.5px;color:var(--ink);opacity:.82}
+.nav a.item:hover{color:var(--laurel);opacity:1}
+.lang-btn{font-family:var(--sans);font-size:13px;border:1px solid var(--laurel);color:var(--laurel);background:none;border-radius:999px;padding:5px 14px;cursor:pointer}
+.lang-btn:hover{background:var(--laurel);color:#fff}
+.lang-btn:focus-visible,.nav a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.hero{position:relative;padding:96px 0 110px;overflow:hidden}
+.hero h1{font-family:var(--serif);font-weight:700;font-size:clamp(34px,5.2vw,56px);line-height:1.28;color:var(--laurel);max-width:17em}
+.hero p.lead{margin-top:28px;max-width:34em;font-size:18px;color:#39493F}
+.hero .powered{margin-top:36px;font-size:14px;color:var(--gold);font-weight:500}
+.lamella{position:absolute;right:-180px;top:50%;transform:translateY(-50%);width:560px;height:560px;opacity:.9;pointer-events:none}
+@media(max-width:900px){.lamella{width:380px;height:380px;right:-160px;opacity:.45}}
+section{padding:84px 0;border-top:1px solid var(--rule)}
+.sec-head{display:flex;align-items:baseline;gap:18px;margin-bottom:44px}
+.sec-head h2{font-family:var(--serif);font-weight:600;font-size:30px;color:var(--laurel);white-space:nowrap}
+.sec-head .line{flex:1;height:1px;background:var(--rule)}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:56px}
+@media(max-width:800px){.two-col{grid-template-columns:1fr;gap:28px}}
+.about p{max-width:36em;margin-bottom:18px}
+.about .sites{margin-top:34px;border-top:1px solid var(--rule)}
+.site-row{display:grid;grid-template-columns:150px 1fr;gap:18px;padding:16px 0;border-bottom:1px solid var(--rule);font-size:15.5px}
+.site-row b{font-weight:500;color:var(--laurel)}
+.tech{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border-top:1px solid var(--laurel)}
+.tech article{padding:30px 26px 36px;border-bottom:1px solid var(--rule)}
+.tech article + article{border-left:1px solid var(--rule)}
+@media(max-width:800px){.tech{grid-template-columns:1fr}.tech article + article{border-left:none}}
+.tech h3{font-family:var(--serif);font-weight:600;font-size:20px;color:var(--laurel);margin-bottom:14px;line-height:1.4}
+.tech p{font-size:15.5px;color:#39493F}
+.tech .tag{display:inline-block;font-size:12.5px;color:var(--gold);border:1px solid #E3D3B4;border-radius:999px;padding:2px 11px;margin-bottom:16px}
+.focus-grid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+@media(max-width:800px){.focus-grid{grid-template-columns:1fr}}
+.focus-list{border-top:1px solid var(--laurel)}
+.focus-list .row{padding:20px 2px;border-bottom:1px solid var(--rule)}
+.focus-list .row h3{font-family:var(--serif);font-size:19px;font-weight:600;color:var(--laurel);margin-bottom:6px}
+.focus-list .row p{font-size:15.5px;color:#39493F}
+.lead-card{display:grid;grid-template-columns:260px 1fr;gap:56px}
+@media(max-width:800px){.lead-card{grid-template-columns:1fr;gap:20px}}
+.lead-name{font-family:var(--serif);font-size:26px;font-weight:700;color:var(--laurel)}
+.lead-role{font-size:15px;color:var(--gold);margin-top:6px}
+.cv{border-top:1px solid var(--laurel)}
+.cv li{list-style:none;padding:14px 2px;border-bottom:1px solid var(--rule);font-size:15.5px;display:grid;grid-template-columns:1fr;gap:2px}
+.cv b{font-weight:500;color:var(--laurel)}
+.record p.note{max-width:36em;margin-bottom:26px}
+.brands{display:flex;flex-wrap:wrap;gap:10px}
+.brands span{font-size:14.5px;border:1px solid var(--rule);background:var(--paper);border-radius:999px;padding:7px 18px;color:#39493F}
+.contact{background:var(--laurel);color:#EDF2EC;border-top:none}
+.contact h2{font-family:var(--serif);font-size:30px;font-weight:600;color:#fff;margin-bottom:18px}
+.contact p{max-width:34em;color:#C6D4C8;margin-bottom:34px}
+.contact .mail{font-family:var(--serif);font-size:clamp(22px,3.4vw,34px);color:#fff;border-bottom:2px solid var(--gold);padding-bottom:4px}
+.contact .mail:hover{color:var(--gold)}
+.contact .meta{margin-top:44px;font-size:14px;color:#9FB3A2}
+footer{background:var(--laurel);color:#8CA18F;font-size:13px;padding:26px 0;border-top:1px solid #2C4A3B}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media (prefers-reduced-motion: no-preference){
+  .lamella g{transform-origin:center;animation:drift 60s linear infinite}
+  @keyframes drift{to{transform:rotate(360deg)}}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top">GaiaSkin Lab<small>powered by POUCH</small></a>
+    <a class="item" href="#about"><span class="ko">연구소</span><span class="en">About</span></a>
+    <a class="item" href="#tech"><span class="ko">핵심 기술</span><span class="en">Technology</span></a>
+    <a class="item" href="#focus"><span class="ko">전문 분야</span><span class="en">Focus</span></a>
+    <a class="item" href="#record"><span class="ko">실적</span><span class="en">Track record</span></a>
+    <a class="item" href="#contact"><span class="ko">문의</span><span class="en">Contact</span></a>
+    <button class="lang-btn" id="langBtn" type="button">EN</button>
+  </div>
+</header>
+<main id="top">
+<div class="hero">
+  <svg class="lamella" viewBox="0 0 560 560" aria-hidden="true">
+    <g fill="none">
+      <circle cx="280" cy="280" r="258" stroke="#A9BDB0" stroke-width="1"/>
+      <circle cx="280" cy="280" r="224" stroke="#1C3B2E" stroke-width="1" opacity=".35"/>
+      <circle cx="280" cy="280" r="190" stroke="#A9BDB0" stroke-width="1.4"/>
+      <circle cx="280" cy="280" r="156" stroke="#B98A3B" stroke-width="1" opacity=".55"/>
+      <circle cx="280" cy="280" r="122" stroke="#1C3B2E" stroke-width="1" opacity=".4"/>
+      <circle cx="280" cy="280" r="88" stroke="#A9BDB0" stroke-width="1.6"/>
+      <circle cx="280" cy="280" r="54" stroke="#B98A3B" stroke-width="1.2" opacity=".7"/>
+      <circle cx="280" cy="280" r="22" fill="#1C3B2E" opacity=".9"/>
+      <circle cx="280" cy="56" r="4" fill="#B98A3B"/>
+      <circle cx="446" cy="392" r="3" fill="#1C3B2E"/>
+      <circle cx="124" cy="170" r="3" fill="#1C3B2E"/>
+    </g>
+  </svg>
+  <div class="wrap">
+    <h1>
+      <span class="ko">피부 장벽의 과학으로<br>화장품을 설계합니다</span>
+      <span class="en">Cosmetics engineered<br>on skin-barrier science</span>
+    </h1>
+    <p class="lead">
+      <span class="ko">GaiaSkin Lab은 한국과 베트남을 잇는 화장품 처방 연구소입니다. 세라마이드 리포좀 기술과 준비된 마스터 처방으로, 브랜드의 제품 개발을 빠르고 정확하게 돕습니다.</span>
+      <span class="en">GaiaSkin Lab is a cosmetic formulation laboratory bridging Korea and Vietnam. With ceramide-liposome technology and a library of ready master formulas, we help brands develop products fast and precisely.</span>
+    </p>
+    <p class="powered">
+      <span class="ko">한국·베트남 공동 연구소 · powered by POUCH</span>
+      <span class="en">A Korea–Vietnam joint laboratory · powered by POUCH</span>
+    </p>
+  </div>
+</div>
+<section id="about" class="about">
+  <div class="wrap">
+    <div class="sec-head"><h2><span class="ko">연구소 소개</span><span class="en">About the lab</span></h2><div class="line"></div></div>
+    <div class="two-col">
+      <div>
+        <p><span class="ko">GaiaSkin Lab은 브랜드 회사가 아니라, 브랜드를 위한 연구소입니다. 화장품 포뮬라와 특화 원료를 개발해 고객사 브랜드에 공급하는 B2B 연구개발이 저희의 일입니다.</span>
+        <span class="en">GaiaSkin Lab is not a brand — it is a laboratory for brands. Our work is B2B research and development: creating cosmetic formulas and specialty ingredients, and supplying them to our clients' brands.</span></p>
+        <p><span class="ko">수년간 다듬어 온 마스터 처방을 기반으로 한 신속 개발 시스템(ODS)으로, 의뢰부터 샘플까지의 시간을 크게 줄입니다. 선크림과 베이스 메이크업에서 가장 깊은 전문성을 갖고 있습니다.</span>
+        <span class="en">Our On-Demand System (ODS), built on years of refined master formulas, sharply reduces the time from brief to sample. Our deepest expertise lies in sunscreens and base makeup.</span></p>
+      </div>
+      <div class="sites">
+        <div class="site-row"><b><span class="ko">한국 연구소</span><span class="en">Korea lab</span></b><span><span class="ko">경기도 구리 — 실험실·미팅룸·전시실 운영</span><span class="en">Guri, Gyeonggi — laboratory, meeting room and showroom</span></span></div>
+        <div class="site-row"><b><span class="ko">베트남 연구소</span><span class="en">Vietnam lab</span></b><span><span class="ko">현지 파트너와 설립 준비 중</span><span class="en">In preparation with local partners</span></span></div>
+        <div class="site-row"><b><span class="ko">생산 연계</span><span class="en">Production</span></b><span><span class="ko">국내 제조·충진 파트너 라인과 연계한 생산 지원</span><span class="en">Production support through partner manufacturing and filling lines in Korea</span></span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="tech">
+  <div class="wrap">
+    <div class="sec-head"><h2><span class="ko">핵심 기술</span><span class="en">Core technology</span></h2><div class="line"></div></div>
+    <div class="tech">
+      <article>
+        <span class="tag"><span class="ko">특허 기술</span><span class="en">Patented</span></span>
+        <h3>SB CERAmide Complex</h3>
+        <p><span class="ko">세라마이드를 함유한 리포좀(라멜라 액정) 특허 기술에 특화 원료 리코칼콘 A(창과감초뿌리추출물)를 포접했습니다. 피부 위에 리피드 배리어를 형성해 장벽을 지키고 효능을 배가합니다.</span>
+        <span class="en">A patented ceramide liposome (lamellar liquid crystal) matrix encapsulating licochalcone A from Glycyrrhiza inflata root. It builds a lipid barrier on the skin, protecting the barrier and amplifying efficacy.</span></p>
+      </article>
+      <article>
+        <span class="tag"><span class="ko">비저블 캐리어</span><span class="en">Visible carrier</span></span>
+        <h3><span class="ko">캡슐 제형</span><span class="en">Capsule textures</span></h3>
+        <p><span class="ko">눈에 보이는 캡슐과 알갱이로 제형의 시각적 차별점을 만들고, 그 안에 효능 성분을 담아 피부로 전달합니다. 캡슐 세럼·캡슐 파운데이션 등으로 상용화되었습니다.</span>
+        <span class="en">Visible capsules and beads give a formula its signature look while carrying actives to the skin. Commercialized in capsule serums, capsule foundations and more.</span></p>
+      </article>
+      <article>
+        <span class="tag"><span class="ko">나노 전달</span><span class="en">Nano delivery</span></span>
+        <h3><span class="ko">나노에멀젼</span><span class="en">Nanoemulsion</span></h3>
+        <p><span class="ko">초미세 분산 공법 기반의 나노에멀젼으로 효능 물질의 피부 투과와 전달 효율을 높입니다. 고효율 피부 흡수 화장원료 제조 기술로 특허 출원했습니다.</span>
+        <span class="en">Ultra-fine dispersion nanoemulsions raise the skin penetration and delivery efficiency of actives — a patent-pending process for high-absorption cosmetic ingredients.</span></p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="focus">
+  <div class="wrap">
+    <div class="sec-head"><h2><span class="ko">전문 분야</span><span class="en">What we do best</span></h2><div class="line"></div></div>
+    <div class="focus-grid">
+      <p><span class="ko">다양한 처방 응용이 가능하도록 설계된 마스터 처방 라이브러리가 저희의 토대입니다. 그 위에서 선크림과 베이스 메이크업이라는 두 축을 가장 깊게 파고듭니다.</span>
+      <span class="en">Our foundation is a master-formula library designed for broad application. On that base, we go deepest in two categories: sunscreen and base makeup.</span></p>
+      <div class="focus-list">
+        <div class="row">
+          <h3><span class="ko">선크림</span><span class="en">Sunscreen</span></h3>
+          <p><span class="ko">한국 기능성 허가 처방 10종 보유. 임상 자료 기반의 베트남 허가 전환에도 대응합니다.</span>
+          <span class="en">Ten functional-approval formulas in Korea, with clinical data ready for Vietnam's evolving approval rules.</span></p>
+        </div>
+        <div class="row">
+          <h3><span class="ko">베이스 메이크업</span><span class="en">Base makeup</span></h3>
+          <p><span class="ko">비비크림·파운데이션·에어쿠션·톤업크림과 캡슐 파운데이션 같은 특화 제형까지, 조색과 사용감을 함께 설계합니다.</span>
+          <span class="en">From BB creams, foundations, air cushions and tone-up creams to specialty capsule foundations — shade and skin-feel engineered together.</span></p>
+        </div>
+        <div class="row">
+          <h3><span class="ko">ODS 신속 개발</span><span class="en">ODS rapid development</span></h3>
+          <p><span class="ko">준비된 마스터 처방에서 출발해 의뢰부터 샘플까지의 시간을 줄이는 신속 개발 시스템입니다.</span>
+          <span class="en">An on-demand system that starts from ready master formulas to cut the time from brief to sample.</span></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section id="leader">
+  <div class="wrap">
+    <div class="sec-head"><h2><span class="ko">연구 책임</span><span class="en">Leadership</span></h2><div class="line"></div></div>
+    <div class="lead-card">
+      <div>
+        <div class="lead-name"><span class="ko">박우정 소장</span><span class="en">Woo Jung Park</span></div>
+        <div class="lead-role"><span class="ko">GaiaSkin Lab 연구소장</span><span class="en">Director, GaiaSkin Lab</span></div>
+      </div>
+      <ul class="cv">
+        <li><b><span class="ko">前 참존화장품 기술원장</span><span class="en">Former Director of R&amp;D, Charmzone Cosmetics</span></b></li>
+        <li><span class="ko"><b>IR52 장영실상 수상</b> — '참인셀 크림' 제형 개발</span><span class="en"><b>IR52 Jang Yeong-sil Award</b> — formulation of Charm In-Cell Cream</span></li>
+        <li><span class="ko"><b>'미백순수22' 개발</b> — 국내 약 500만 병 이상 판매</span><span class="en"><b>Creator of Whitening Soonsoo 22</b> — over 5 million bottles sold in Korea</span></li>
+        <li><span class="ko"><b>발명자 등재 특허 10건</b> — 세라마이드 리포좀·라멜라 액정·나노에멀젼 등</span><span class="en"><b>Named inventor on 10 patents</b> — ceramide liposomes, lamellar liquid crystals, nanoemulsions and more</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+<section id="record" class="record">
+  <div class="wrap">
+    <div class="sec-head"><h2><span class="ko">상용화 실적</span><span class="en">Track record</span></h2><div class="line"></div></div>
+    <p class="note"><span class="ko">저희가 설계한 처방은 국내외 브랜드의 제품으로 출시되어 있습니다. 캡슐 세럼, 엑토인 세럼·크림, 비비크림, 퍼밍 밴드 제형 등 다양한 카테고리를 포함합니다.</span>
+    <span class="en">Formulas designed in our lab are on the market under brands at home and abroad — capsule serums, ectoine serums and creams, BB creams, firming-band textures and more.</span></p>
+    <div class="brands">
+      <span>kissring</span><span>The Moment</span><span>Maetria</span><span>Renoderm</span><span>Aesroy Lab</span>
+      <span><span class="ko">외 다수</span><span class="en">and more</span></span>
+    </div>
+  </div>
+</section>
+<section id="contact" class="contact">
+  <div class="wrap">
+    <h2><span class="ko">개발을 의뢰하시려면</span><span class="en">Start a project</span></h2>
+    <p><span class="ko">만들고 싶은 제품과 일정, 목표 단가를 알려 주세요. 준비된 처방으로 빠르게 답해 드리겠습니다.</span>
+    <span class="en">Tell us the product you want to make, your timeline and target cost. We will answer quickly — with a formula that is already prepared.</span></p>
+    <a class="mail" href="mailto:info@gaiaskinlab.com">info@gaiaskinlab.com</a>
+    <div class="meta"><span class="ko">한국 연구소 · 경기도 구리시 — 베트남 연구소 · 설립 준비 중</span><span class="en">Korea lab · Guri, Gyeonggi — Vietnam lab · in preparation</span></div>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <span>© 2026 GaiaSkin Lab</span>
+    <span>powered by POUCH</span>
+  </div>
+</footer>
+<script>
+const btn = document.getElementById('langBtn');
+btn.addEventListener('click', () => {
+  const en = document.body.classList.toggle('en');
+  btn.textContent = en ? '한국어' : 'EN';
+  document.documentElement.lang = en ? 'en' : 'ko';
+});
+</script>
+</body>
+</html>
